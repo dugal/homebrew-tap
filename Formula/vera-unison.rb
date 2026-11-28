@@ -3,8 +3,8 @@
 class VeraUnison < Formula
   desc "VeraCrypt container create, mount, sync, and unmount scripts"
   homepage "https://github.com/dugal/homebrew-tap"
-  url "https://github.com/dugal/vera_unison/releases/download/v2.1.1/vera-unison-v2.1.1.tar.gz"
-  sha256 "90c2556c489b00f4ecee68b44681ac291b6277833b62ea094ba201396a225a58"
+  url "https://github.com/dugal/vera_unison/releases/download/v2.2.0/vera-unison-v2.2.0.tar.gz"
+  sha256 "164026b6596f7e961832383487379206be6bba1bcdf6ec9ede26e3558a692873"
   license "MIT"
 
   depends_on "unison"
@@ -18,6 +18,25 @@ class VeraUnison < Formula
     bin.install Dir["vera-*"]
     libexec.install Dir["libexec/*"]
     doc.install "CHANGELOG.md"
+  end
+
+  # vera sync seeds its unison profile only when that profile is
+  # missing or empty, then preserves it byte-for-byte. So an upgrade that
+  # changes the baseline cannot deliver the change to an install that already
+  # has a profile -- the operator has to be told. This is the release note
+  # that reaches them at the moment they upgrade.
+  def caveats
+    <<~EOS
+      vera sync seeds its unison profile (vera-sync.prf) once and then never
+      modifies it, so a new release's baseline ignore patterns and preferences
+      do NOT reach a profile you already have.
+
+      To see what this version's baseline adds, and the exact lines to paste:
+
+        vera diag profile
+
+      It is read-only -- it never edits a profile.
+    EOS
   end
 
   test do
