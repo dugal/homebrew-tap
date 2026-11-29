@@ -3,8 +3,8 @@
 class VeraUnison < Formula
   desc "VeraCrypt container create, mount, sync, and unmount scripts"
   homepage "https://github.com/dugal/homebrew-tap"
-  url "https://github.com/dugal/vera_unison/releases/download/v2.2.0/vera-unison-v2.2.0.tar.gz"
-  sha256 "164026b6596f7e961832383487379206be6bba1bcdf6ec9ede26e3558a692873"
+  url "https://github.com/dugal/vera_unison/releases/download/v2.3.0/vera-unison-v2.3.0.tar.gz"
+  sha256 "1a4e79003bf455849d80e2b70cabcdf5601f71468dad8a36b345f7b47eaacb34"
   license "MIT"
 
   depends_on "unison"
@@ -12,7 +12,7 @@ class VeraUnison < Formula
 
   def install
     # `vera` dispatcher + vera-* compatibility shims on PATH;
-    # the six inlined implementation scripts live in libexec/ and are exec'd
+    # the seven inlined implementation scripts live in libexec/ and are exec'd
     # by the dispatcher (bin/../libexec resolution).
     bin.install "vera"
     bin.install Dir["vera-*"]
