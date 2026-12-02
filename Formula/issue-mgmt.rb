@@ -3,9 +3,9 @@
 class IssueMgmt < Formula
   desc "File-based issue tracking CLI and Claude Code skill bundle"
   homepage "https://github.com/dougtech/homebrew-tap"
-  url "https://github.com/dugal/issue-mgmt/releases/download/v3.7.0/issue-mgmt-v3.7.0.tar.gz"
-  sha256 "dd9edfdc85d59bc4827a5966f78b97b5fe3ba101627e8705a791a116f7750c76"
-  version "3.7.0"
+  url "https://github.com/dugal/issue-mgmt/releases/download/v3.8.0/issue-mgmt-v3.8.0.tar.gz"
+  sha256 "dee1495888706934a1416019fee8a72411fc6ef5a5d36e871fdd57839b4a219f"
+  version "3.8.0"
   license "MIT"
 
   depends_on "python3"
