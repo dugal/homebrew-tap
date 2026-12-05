@@ -3,19 +3,19 @@
 class VeraUnison < Formula
   desc "VeraCrypt container create, mount, sync, and unmount scripts"
   homepage "https://github.com/dugal/homebrew-tap"
-  url "https://github.com/dugal/vera_unison/releases/download/v2.4.1/vera-unison-v2.4.1.tar.gz"
-  sha256 "d826b93b1f998f78686f7fc3779794badd0c701b13a13618315c4a4858573c8c"
+  url "https://github.com/dugal/vera_unison/releases/download/v3.0.1/vera-unison-v3.0.1.tar.gz"
+  sha256 "75a24a249b339fbaa8229d435b505814ea9661033a02522da46bf936faa9e669"
   license "MIT"
 
   depends_on "unison"
   # veracrypt is a cask: brew install --cask veracrypt
 
   def install
-    # `vera` dispatcher + vera-* compatibility shims on PATH;
-    # the seven inlined implementation scripts live in libexec/ and are exec'd
-    # by the dispatcher (bin/../libexec resolution).
+    # The `vera` dispatcher is the only command on PATH (the
+    # vera-* compatibility shims were removed in v3.0.0); the inlined
+    # implementation scripts live in libexec/ and are exec'd by the
+    # dispatcher (bin/../libexec resolution).
     bin.install "vera"
-    bin.install Dir["vera-*"]
     libexec.install Dir["libexec/*"]
     doc.install "CHANGELOG.md"
   end
@@ -41,7 +41,7 @@ class VeraUnison < Formula
 
   test do
     system "#{bin}/vera", "--version"
-    system "#{bin}/vera-create", "--version"
-    system "#{bin}/vera-selftest", "--version"
+    system "#{bin}/vera", "create", "--version"
+    system "#{bin}/vera", "selftest", "--version"
   end
 end
