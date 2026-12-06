@@ -3,8 +3,8 @@
 class VeraUnison < Formula
   desc "VeraCrypt container create, mount, sync, and unmount scripts"
   homepage "https://github.com/dugal/homebrew-tap"
-  url "https://github.com/dugal/vera_unison/releases/download/v3.0.1/vera-unison-v3.0.1.tar.gz"
-  sha256 "75a24a249b339fbaa8229d435b505814ea9661033a02522da46bf936faa9e669"
+  url "https://github.com/dugal/vera_unison/releases/download/v3.1.0/vera-unison-v3.1.0.tar.gz"
+  sha256 "226b412616155602e291ebdd1a74be1a8e7f40082e3907e5099d489231eb7a63"
   license "MIT"
 
   depends_on "unison"
